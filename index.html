@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Délices Lakay – Sandwiches Maison</title>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2d6a2d;
+    --green-light: #4a9e4a;
+    --yellow: #f5c518;
+    --red: #c0392b;
+    --cream: #fdf8f0;
+    --dark: #1a1a0e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+  body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+  nav { position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: rgba(26,26,14,0.97); border-bottom: 2px solid var(--yellow); }
+  .nav-logo { font-family: 'Righteous', cursive; font-size: 20px; color: var(--yellow); }
+  .nav-logo span { color: white; }
+  .nav-links { display: flex; gap: 20px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+  .nav-links a:hover { color: var(--yellow); }
+  .hero { background: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 60px 24px 50px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 60%, rgba(245,197,24,0.15) 0%, transparent 50%), radial-gradient(ellipse at 80% 30%, rgba(45,106,45,0.2) 0%, transparent 50%); }
+  .food-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .food-bg span { position: absolute; font-size: 28px; opacity: 0.06; animation: floatFood 8s infinite ease-in-out; }
+  .food-bg span:nth-child(1) { top:10%;left:5%; } .food-bg span:nth-child(2) { top:25%;left:85%;animation-delay:1s; } .food-bg span:nth-child(3) { top:60%;left:10%;animation-delay:2s; } .food-bg span:nth-child(4) { top:75%;left:70%;animation-delay:0.5s; } .food-bg span:nth-child(5) { top:40%;left:50%;animation-delay:3s; } .food-bg span:nth-child(6) { top:85%;left:30%;animation-delay:1.5s; }
+  @keyframes floatFood { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-16px) rotate(8deg)} }
+  .hero-tag { display: inline-block; background: var(--yellow); color: var(--dark); font-size: 10px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; padding: 5px 16px; border-radius: 20px; margin-bottom: 18px; position: relative; animation: fadeDown 0.6s ease both; }
+  .hero-emoji { font-size: 72px; margin-bottom: 16px; animation: bounce 2s infinite ease-in-out; position: relative; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .hero h1 { font-family:'Righteous',cursive; font-size:clamp(38px,9vw,80px); color:white; line-height:1; position:relative; animation:fadeDown 0.7s ease both 0.1s; }
+  .hero h1 .accent { color: var(--yellow); }
+  .hero-sub { font-size:14px; color:rgba(255,255,255,0.55); margin-top:12px; max-width:360px; line-height:1.6; position:relative; animation:fadeDown 0.7s ease both 0.2s; }
+  .hero-cta { display:flex; gap:12px; margin-top:28px; flex-wrap:wrap; justify-content:center; position:relative; animation:fadeDown 0.7s ease both 0.3s; }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-18px)} to{opacity:1;transform:translateY(0)} }
+  .btn-primary { background:var(--yellow); color:var(--dark); font-size:13px; font-weight:800; padding:13px 26px; border-radius:50px; text-decoration:none; border:none; cursor:pointer; transition:transform 0.2s,box-shadow 0.2s; }
+  .btn-primary:hover { transform:translateY(-3px); box-shadow:0 8px 20px rgba(245,197,24,0.4); }
+  .btn-secondary { background:transparent; color:white; font-size:13px; font-weight:700; padding:13px 26px; border-radius:50px; text-decoration:none; border:2px solid rgba(255,255,255,0.3); cursor:pointer; transition:border-color 0.2s,color 0.2s; }
+  .btn-secondary:hover { border-color:var(--yellow); color:var(--yellow); }
+  section { padding: 56px 20px; }
+  .section-header { text-align:center; margin-bottom:36px; }
+  .section-header .eyebrow { font-size:10px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:var(--green); margin-bottom:6px; }
+  .section-header h2 { font-family:'Righteous',cursive; font-size:clamp(26px,5vw,40px); color:var(--dark); }
+  .section-header h2 span { color:var(--green); }
+  #menu { background: white; }
+  .cat-label { text-align:center; font-size:11px; font-weight:800; letter-spacing:3px; text-transform:uppercase; color:#bbb; margin-bottom:16px; }
+  .menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; max-width:900px; margin:0 auto 36px; }
+  .menu-grid-single { display:grid; grid-template-columns:minmax(220px,320px); gap:16px; max-width:900px; margin:0 auto; justify-content:center; }
+  .menu-card { background:var(--cream); border-radius:20px; overflow:hidden; border:2px solid transparent; transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s; }
+  .menu-card:hover { border-color:var(--yellow); transform:translateY(-4px); box-shadow:0 10px 28px rgba(0,0,0,0.1); }
+  .menu-card-img { height:100px; display:flex; align-items:center; justify-content:center; font-size:50px; position:relative; }
+  .menu-card-body { padding:16px 18px 18px; }
+  .menu-card-name { font-family:'Righteous',cursive; font-size:17px; color:var(--dark); margin-bottom:5px; }
+  .menu-card-desc { font-size:11.5px; color:#888; line-height:1.55; margin-bottom:12px; }
+  .menu-card-footer { display:flex; align-items:center; justify-content:space-between; }
+  .menu-price { font-family:'Righteous',cursive; font-size:20px; color:var(--green); }
+  .btn-order { background:var(--green); color:white; font-size:11px; font-weight:800; padding:7px 16px; border-radius:20px; border:none; cursor:pointer; transition:background 0.2s,transform 0.15s; }
+  .btn-order:hover { background:var(--green-light); transform:scale(1.05); }
+  .badge-new { position:absolute; top:10px; right:10px; background:var(--red); color:white; font-size:8px; font-weight:800; padding:3px 8px; border-radius:10px; letter-spacing:1px; text-transform:uppercase; }
+  .badge-pop { position:absolute; top:10px; right:10px; background:var(--yellow); color:var(--dark); font-size:8px; font-weight:800; padding:3px 8px; border-radius:10px; letter-spacing:1px; text-transform:uppercase; }
+  #features { background:var(--dark); color:white; }
+  .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px; max-width:880px; margin:0 auto; }
+  .feature-item { text-align:center; padding:24px 18px; border-radius:18px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); transition:background 0.2s; }
+  .feature-item:hover { background:rgba(245,197,24,0.08); border-color:rgba(245,197,24,0.3); }
+  .feature-icon { font-size:36px; margin-bottom:12px; }
+  .feature-title { font-family:'Righteous',cursive; font-size:16px; color:var(--yellow); margin-bottom:7px; }
+  .feature-desc { font-size:11.5px; color:rgba(255,255,255,0.55); line-height:1.6; }
+  #contact { background:var(--cream); }
+  .contact-box { max-width:480px; margin:0 auto; background:var(--dark); border-radius:26px; padding:36px 28px; text-align:center; position:relative; overflow:hidden; }
+  .contact-box::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 0%,rgba(245,197,24,0.15),transparent 60%); }
+  .contact-box h3 { font-family:'Righteous',cursive; font-size:26px; color:white; margin-bottom:5px; position:relative; }
+  .contact-box p.sub { font-size:12px; color:rgba(255,255,255,0.5); margin-bottom:24px; position:relative; }
+  .contact-item { display:flex; align-items:center; gap:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:14px 18px; margin-bottom:10px; position:relative; text-align:left; }
+  .contact-item .icon { font-size:22px; flex-shrink:0; }
+  .contact-item .info-label { font-size:9px; color:rgba(255,255,255,0.4); letter-spacing:1px; text-transform:uppercase; margin-bottom:2px; }
+  .contact-item .info-val { font-size:15px; font-weight:800; color:white; }
+  .whatsapp-btn { display:block; margin-top:18px; background:#25D366; color:white; font-size:14px; font-weight:800; padding:15px; border-radius:50px; text-decoration:none; position:relative; transition:transform 0.2s,box-shadow 0.2s; }
+  .whatsapp-btn:hover { transform:translateY(-3px); box-shadow:0 8px 22px rgba(37,211,102,0.4); }
+  footer { background:var(--dark); color:rgba(255,255,255,0.4); text-align:center; padding:20px; font-size:10px; letter-spacing:1px; border-top:2px solid var(--yellow); }
+  footer span { color:var(--yellow); }
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:200; align-items:center; justify-content:center; padding:20px; }
+  .modal-overlay.active { display:flex; }
+  .modal { background:white; border-radius:22px; padding:28px; max-width:360px; width:100%; text-align:center; animation:popIn 0.3s ease; }
+  @keyframes popIn { from{transform:scale(0.85);opacity:0} to{transform:scale(1);opacity:1} }
+  .modal-emoji { font-size:46px; margin-bottom:10px; }
+  .modal h3 { font-family:'Righteous',cursive; font-size:20px; margin-bottom:5px; }
+  .modal p { font-size:12px; color:#777; margin-bottom:18px; line-height:1.6; }
+  .modal .whatsapp-btn { margin-top:0; }
+  .modal-close { display:block; margin-top:10px; background:none; border:none; color:#aaa; font-size:12px; cursor:pointer; font-family:'Nunito',sans-serif; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Délices <span>Lakay</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#features">Pourquoi nous</a></li>
+    <li><a href="#contact">Commander</a></li>
+  </ul>
+</nav>
+<section class="hero">
+  <div class="food-bg">
+    <span>🥪</span><span>🍗</span><span>🥚</span><span>🥩</span><span>🍞</span><span>🧀</span>
+  </div>
+  <div class="hero-tag">🏠 Fait Maison avec Amour</div>
+  <div class="hero-emoji">🥪</div>
+  <h1>Délices<br><span class="accent">Lakay</span></h1>
+  <p class="hero-sub">Des sandwiches frais, savoureux, préparés avec amour — livrés chez toi à Delmas !</p>
+  <div class="hero-cta">
+    <a href="#menu" class="btn-primary">🍽️ Voir le Menu</a>
+    <a href="#contact" class="btn-secondary">📱 Commander</a>
+  </div>
+</section>
+<section id="menu">
+  <div class="section-header">
+    <p class="eyebrow">🥪 Nos Spécialités</p>
+    <h2>Le Menu <span>Lakay</span></h2>
+  </div>
+  <p class="cat-label">🥖 Simples</p>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#fff3e0,#ffcc80);">🍗<span class="badge-pop">⭐ Populaire</span></div>
+      <div class="menu-card-body">
+        <p class="menu-card-name">Sandwich Poulet</p>
+        <p class="menu-card-desc">Poulet savoureux dans un pain croustillant, préparé à la Lakay</p>
+        <div class="menu-card-footer"><span class="menu-price">250 G</span><button class="btn-order" onclick="openModal('Sandwich Poulet')">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#fffde7,#fff176);">🥚</div>
+      <div class="menu-card-body">
+        <p class="menu-card-name">Sandwich Œuf</p>
+        <p class="menu-card-desc">Œuf bien préparé dans un pain maison, simple et délicieux</p>
+        <div class="menu-card-footer"><span class="menu-price">250 G</span><button class="btn-order" onclick="openModal('Sandwich Œuf')">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#fce4ec,#f48fb1);">🥩</div>
+      <div class="menu-card-body">
+        <p class="menu-card-name">Sandwich Jambon</p>
+        <p class="menu-card-desc">Jambon tendre et goûteux dans notre pain signature</p>
+        <div class="menu-card-footer"><span class="menu-price">300 G</span><button class="btn-order" onclick="openModal('Sandwich Jambon')">Commander</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="cat-label">🥖🥖 Doubles</p>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#e8f5e9,#a5d6a7);">🍗🥩</div>
+      <div class="menu-card-body">
+        <p class="menu-card-name">Poulet & Jambon</p>
+        <p class="menu-card-desc">La combinaison parfaite : poulet + jambon dans un même sandwich</p>
+        <div class="menu-card-footer"><span class="menu-price">400 G</span><button class="btn-order" onclick="openModal('Sandwich Poulet & Jambon')">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#fff8e1,#ffcc02);">🍗🥚<span class="badge-pop">❤️ Favori</span></div>
+      <div class="menu-card-body">
+        <p class="menu-card-name">Poulet & Œuf</p>
+        <p class="menu-card-desc">Poulet + œuf — un duo savoureux qui régale à chaque bouchée</p>
+        <div class="menu-card-footer"><span class="menu-price">400 G</span><button class="btn-order" onclick="openModal('Sandwich Poulet & Œuf')">Commander</button></div>
+      </div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#fce4ec,#ffb3c1);">🥚🥩</div>
+      <div class="menu-card-body">
+        <p class="menu-card-name">Œuf & Jambon</p>
+        <p class="menu-card-desc">Œuf et jambon réunis pour un sandwich généreux et satisfaisant</p>
+        <div class="menu-card-footer"><span class="menu-price">400 G</span><button class="btn-order" onclick="openModal('Sandwich Œuf & Jambon')">Commander</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="cat-label">🏆 Le Complet</p>
+  <div class="menu-grid-single">
+    <div class="menu-card">
+      <div class="menu-card-img" style="background:linear-gradient(135deg,#ff6f00,#ffa000);">🏆<span class="badge-new">🔥 Spécial</span></div>
+      <div class="menu-card-body">
+        <p class="menu-card-name">Poulet Œuf Jambon</p>
+        <p class="menu-card-desc">Le sandwich ultime — Poulet + Œuf + Jambon tous ensemble !</p>
+        <div class="menu-card-footer"><span class="menu-price">500 G</span><button class="btn-order" onclick="openModal('Sandwich Complet Poulet Œuf Jambon')">Commander</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="features">
+  <div class="section-header">
+    <p class="eyebrow" style="color:var(--yellow);">✨ Notre Promesse</p>
+    <h2 style="color:white;">Pourquoi choisir <span style="color:var(--yellow);">Lakay ?</span></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-item"><div class="feature-icon">🌿</div><div class="feature-title">Ingrédients Frais</div><div class="feature-desc">Chaque sandwich préparé avec des ingrédients frais du jour.</div></div>
+    <div class="feature-item"><div class="feature-icon">⚡</div><div class="feature-title">Livraison Rapide</div><div class="feature-desc">Commandez sur WhatsApp et recevez votre commande rapidement.</div></div>
+    <div class="feature-item"><div class="feature-icon">❤️</div><div class="feature-title">Fait Maison</div><div class="feature-desc">Recettes authentiques préparées avec amour — Lakay !</div></div>
+    <div class="feature-item"><div class="feature-icon">💰</div><div class="feature-title">Prix Abordables</div><div class="feature-desc">Qualité et accessibilité réunies pour tous.</div></div>
+  </div>
+</section>
+<section id="contact">
+  <div class="section-header">
+    <p class="eyebrow">📱 Passer Commande</p>
+    <h2>Commander <span>Maintenant</span></h2>
+  </div>
+  <div class="contact-box">
+    <h3>Contacte-nous 🥪</h3>
+    <p class="sub">Envoie un message WhatsApp pour passer ta commande !</p>
+    <div class="contact-item"><span class="icon">📱</span><div><div class="info-label">Téléphone 1</div><div class="info-val">+509 4003-1389</div></div></div>
+    <div class="contact-item"><span class="icon">📞</span><div><div class="info-label">Téléphone 2</div><div class="info-val">+509 3498-5372</div></div></div>
+    <div class="contact-item"><span class="icon">🕐</span><div><div class="info-label">Horaires</div><div class="info-val">Lundi – Vendredi · 8h / 4h</div></div></div>
+    <div class="contact-item"><span class="icon">📍</span><div><div class="info-label">Adresse</div><div class="info-val">Delmas 89B, Anfas Ti Post 62</div></div></div>
+    <div class="contact-item"><span class="icon">🛵</span><div><div class="info-label">Livraison</div><div class="info-val">Disponible ✅</div></div></div>
+    <a href="https://wa.me/50940031389" target="_blank" class="whatsapp-btn">💬 Commander sur WhatsApp</a>
+  </div>
+</section>
+<footer>© 2025 <span>Délices Lakay</span> · Tous droits réservés · Fait avec ❤️</footer>
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-emoji">🥪</div>
+    <h3 id="modal-title">Commander</h3>
+    <p>Super choix ! Envoie un message WhatsApp pour confirmer ta commande.</p>
+    <a id="modal-wa" href="#" target="_blank" class="whatsapp-btn">💬 Commander sur WhatsApp</a>
+    <button class="modal-close" onclick="closeModal()">✕ Fermer</button>
+  </div>
+</div>
+<script>
+  function openModal(item) {
+    document.getElementById('modal-title').textContent = item;
+    document.getElementById('modal-wa').href = `https://wa.me/50940031389?text=Bonjour%20Délices%20Lakay%20!%20Je%20voudrais%20commander%20un%20${encodeURIComponent(item)}.`;
+    document.getElementById('modal').classList.add('active');
+  }
+  function closeModal() { document.getElementById('modal').classList.remove('active'); }
+  document.getElementById('modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+</script>
+</body>
+</html>
